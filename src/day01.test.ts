@@ -30,29 +30,21 @@ function parseInput(input: string) {
   return input
     .split(/\r?\n/gi)
     .filter((x) => !!x)
-    .map((x) => parseInt(x));
+    .map(Number)
+    .reduce((current, next) => {
+      current.set(next, (current.get(next) ?? 0) + 1);
+      return current;
+    }, new Map<number, number>());
 }
 
-function part1(data: number[]) {
-  let answer = 0;
-
-  
-  let map = data.reduce((current, next) => {
-    current[next] = current[next] || 0;
-    current[next]++;
-    return current;
-  }, { } as [number: number]);
-
-  let ordered = Object.entries(map).toSorted((a, b) => a[1] - b[1])
-
-  return ordered[0][0] * ordered[1][0] * ordered[2][0];
+function part1(data: Map<number, number>) {
+  let ordered = [...data].toSorted((a, b) => b[1] - a[1]);
+  return ordered[0]![0] * ordered[1]![0] * ordered[2]![0];
 }
 
-function part2(data: any) {
-  let answer = 0;
-
-
-  return answer;
+function part2(data: Map<number, number>) {
+  let ordered = [...data].toSorted((a, b) => a[1] - b[1]);
+  return ordered[0]![0] * ordered[1]![0] * ordered[2]![0];
 }
 
 describe(`${day}`, async () => {
@@ -65,16 +57,16 @@ describe(`${day}`, async () => {
 
   it("should solve part 1", () => {
     const result = part1(parseInput(input));
-    expect(result).toEqual(-1);
+    expect(result).toEqual(126865256);
   });
 
-  // it("should solve part 2 (example 1)", () => {
-  //   const result = part2(parseInput(example1));
-  //   expect(result).toEqual(-1);
-  // });
+  it("should solve part 2 (example 1)", () => {
+    const result = part2(parseInput(example1));
+    expect(result).toEqual(193050);
+  });
 
-  // it("should solve part 2", () => {
-  //   const result = part2(parseInput(input));
-  //   expect(result).toEqual(-1);
-  // });
+  it("should solve part 2", () => {
+    const result = part2(parseInput(input));
+    expect(result).toEqual(22929900);
+  });
 });
