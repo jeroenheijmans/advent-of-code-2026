@@ -43,7 +43,7 @@ function part1(data: number[]) {
     return current;
   }, { } as [number: number]);
 
-  let ordered = Object.entries(map).toSorted((a, b) => a[1] - b[1]).toReversed();
+  let ordered = Object.entries(map).toSorted((a, b) => a[1] - b[1])
 
   return ordered[0][0] * ordered[1][0] * ordered[2][0];
 }
