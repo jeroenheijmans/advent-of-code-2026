@@ -17,7 +17,9 @@ function parseInput(input: string) {
     .trim();
 }
 
-function getTarget(position: number, letter: string) {
+type Color = "r"|"o"|"y"|"g"|"b"|"v";
+
+function getTarget(position: number, letter: Color) {
   let targetPosition = pattern.indexOf(letter, position + 1);
   if (targetPosition < 0) targetPosition = pattern.indexOf(letter, 0);
   const distance = targetPosition > position ? (targetPosition - position) : ((pattern.length - position) + targetPosition);
@@ -49,9 +51,10 @@ function part2(data: string) {
   }
 
   while (true) {
-    const options = Object.entries(counts).filter(e => e[1] > 0).map(e => e[0]).map(l => getTarget(position, l));
+    const options = Object.entries(counts).filter(e => e[1] > 0).map(e => e[0]).map(l => getTarget(position, l as Color));
     if (options.length === 0) break;
     const best = options.toSorted((a, b) => a.distance - b.distance).at(-1)!;
+
     counts[best.letter]--;
     answer += best.distance;
     position = best.targetPosition;

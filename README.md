@@ -22,7 +22,7 @@ bun test --watch day01
 Here's what I learned (or noticed) each day.
 
 1.  Basics matter!
-2.  TODO
+2.  Data structures matter!
 3.  TODO
 4.  TODO
 5.  TODO
