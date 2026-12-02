@@ -3,32 +3,60 @@ import { describe, expect, it } from "bun:test";
 const day = "day02";
 
 const pattern = `roygbv`;
+const letters = `roygbv`.split("");
 const example1 = `roygbv`;
 const example2 = `vbgyor`;
 const example3 = `vvvvvv`;
+const example4 = `rybryb`;
+const example5 = `vrvbvg`;
+const example6 = `groovyyoyo`;
+const example7 = `roygbvroygbvroygbv`;
 
 function parseInput(input: string) {
   return input
     .trim();
 }
 
+function getTarget(position: number, letter: string) {
+  let targetPosition = pattern.indexOf(letter, position + 1);
+  if (targetPosition < 0) targetPosition = pattern.indexOf(letter, 0);
+  const distance = targetPosition > position ? (targetPosition - position) : ((pattern.length - position) + targetPosition);
+  return {distance, targetPosition, letter};
+}
+
 function part1(data: string) {
   let answer = 0, position = 0;
 
-  for (let i = 0; i < 1; i++) {
-    data.split("").forEach(letter => {
-      let targetPosition = pattern.indexOf(letter, position + 1);
-      if (targetPosition < 0) targetPosition = pattern.indexOf(letter, 0);
-      answer += targetPosition > position ? (targetPosition - position) : ((pattern.length - position) + targetPosition);
-      position = targetPosition;
-    });
-  }
+  data.split("").forEach(letter => {
+    const {distance, targetPosition} = getTarget(position, letter);
+    answer += distance;
+    position = targetPosition;
+  });
 
   return answer;
 }
 
 function part2(data: string) {
-  let answer = 0;
+  let answer = 0, position = 0;
+
+  const counts = {
+    r: (data.match(/r/g) || []).length,
+    o: (data.match(/o/g) || []).length,
+    y: (data.match(/y/g) || []).length,
+    g: (data.match(/g/g) || []).length,
+    b: (data.match(/b/g) || []).length,
+    v: (data.match(/v/g) || []).length,
+  }
+
+  while (true) {
+    const options = Object.entries(counts).filter(e => e[1] > 0).map(e => e[0]).map(l => getTarget(position, l));
+    if (options.length === 0) break;
+    const best = options.toSorted((a, b) => a.distance - b.distance).at(-1)!;
+    counts[best.letter]--;
+    answer += best.distance;
+    position = best.targetPosition;
+  };
+
   return answer;
 }
 
@@ -55,13 +83,28 @@ describe(`${day}`, async () => {
     expect(result).toEqual(3384);
   });
 
-  // it("should solve part 2 (example 1)", () => {
-  //   const result = part2(parseInput(example1));
-  //   expect(result).toEqual(-1);
-  // });
+  it("should solve part 2 (example 4)", () => {
+    const result = part2(parseInput(example4));
+    expect(result).toEqual(32);
+  });
+
+  it("should solve part 2 (example 5)", () => {
+    const result = part2(parseInput(example5));
+    expect(result).toEqual(33);
+  });
+
+  it("should solve part 2 (example 6)", () => {
+    const result = part2(parseInput(example6));
+    expect(result).toEqual(55);
+  });
+
+  it("should solve part 2 (example 7)", () => {
+    const result = part2(parseInput(example7));
+    expect(result).toEqual(103);
+  });
 
   it("should solve part 2", () => {
     const result = part2(parseInput(input));
-    expect(result).toEqual(-1);
+    expect(result).toEqual(5587);
   });
 });
