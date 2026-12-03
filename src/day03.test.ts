@@ -43,23 +43,16 @@ function part2(data: {x: number, y: number}[]) {
     )
     .flat()
     .filter(i => i.top !== i.bot)
-    .toSorted((p1, p2) => {
-      if (p1.top.y > p2.top.y) return 1
-      if (p1.top.x > p2.top.x) return 1
-      if (p1.top.y < p2.top.y) return -1
-      if (p1.top.x < p2.top.x) return -1
-      return 0
-    })
+    .toSorted((p1, p2) => p1.dist - p2.dist)
   
   let answer = 0
 
-  console.log(pairs.length);
   for (let i = 0; i < pairs.length; i++) {
-    if (i % 10000 === 0) console.log(i)
+    // if (i > 100 && i % 100000 === 0) console.log(i)
     for (let j = i + 1; j < pairs.length; j++) {
       const p1 = pairs[i]!;
       const p2 = pairs[j]!;
-      if (p1.dist !== p2.dist) continue
+      if (p1.dist < p2.dist) break
       if (p1.top === p2.top || p1.top === p2.bot || p1.bot === p2.top || p1.bot === p2.bot) continue
 
       const dist1 = Math.abs(p1.top.x - p2.top.x) + Math.abs(p1.top.y - p2.top.y)
@@ -72,8 +65,6 @@ function part2(data: {x: number, y: number}[]) {
       const diag2 = Math.abs(p1.bot.x - p2.top.x) + Math.abs(p1.bot.y - p2.top.y)
       if (diag1 !== diag2) continue
       
-      // const fn = p => `${p.x};${p.y}`
-      // console.log(`${fn(p1.top)} - ${fn(p1.bot)}  vs  ${fn(p2.top)} - ${fn(p2.bot)}`)
       answer++
     }
   }
@@ -170,57 +161,57 @@ describe(`${day}`, async () => {
     expect(result).toEqual(285)
   })
 
-  // it.each([`
-  //   #...#
-  //   .....
-  //   .....
-  //   .....
-  //   #...#
-  //   `,`
-  //   .#...
-  //   ....#
-  //   .....
-  //   #....
-  //   ...#.
-  //   `,`
-  //   ..#..
-  //   .....
-  //   #...#
-  //   .....
-  //   ..#..
-  //   `,`
-  //   ....#..
-  //   .......
-  //   #......
-  //   .......
-  //   ......#
-  //   .......
-  //   ..#....
-  // `])("should solve part 2 (example set 4)", (data) => {
-  //   const result = part2(parseInput(data))
-  //   expect(result).toEqual(1)
-  // })
+  it.each([`
+    #...#
+    .....
+    .....
+    .....
+    #...#
+    `,`
+    .#...
+    ....#
+    .....
+    #....
+    ...#.
+    `,`
+    ..#..
+    .....
+    #...#
+    .....
+    ..#..
+    `,`
+    ....#..
+    .......
+    #......
+    .......
+    ......#
+    .......
+    ..#....
+  `])("should solve part 2 (example set 4)", (data) => {
+    const result = part2(parseInput(data))
+    expect(result).toEqual(1)
+  })
 
-  // it.each([`
-  //   #..#..#
-  //   .......
-  //   .......
-  //   #..#..#
-  //   .......
-  //   .......
-  //   #..#..#
-  //   `,`
-  //   ..#....
-  //   ....#..
-  //   .#....#
-  //   ...#...
-  //   #....#.
-  //   ..#....
-  //   ....#..
-  // `])("should solve part 2 (example set 4)", (data) => {
-  //   const result = part2(parseInput(data))
-  //   expect(result).toEqual(6)
-  // })
+  it.each([`
+    #..#..#
+    .......
+    .......
+    #..#..#
+    .......
+    .......
+    #..#..#
+    `,`
+    ..#....
+    ....#..
+    .#....#
+    ...#...
+    #....#.
+    ..#....
+    ....#..
+  `])("should solve part 2 (example set 4)", (data) => {
+    const result = part2(parseInput(data))
+    expect(result).toEqual(6)
+  })
 
   it("should solve part 2 (example set 5)", () => {
     const result = part2(parseInput(`
@@ -235,6 +226,6 @@ describe(`${day}`, async () => {
 
   it("should solve part 2", () => {
     const result = part2(parseInput(input))
-    expect(result).toEqual(-1)
+    expect(result).toEqual(912)
   })
 })
