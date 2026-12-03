@@ -35,36 +35,32 @@ function part1(data: {x: number, y: number}[]) {
   return getRectangles(data).filter(r => r.pair1.top.x - r.pair2.bot.x === r.pair1.top.y - r.pair2.bot.y).length
 }
 
+type Point = { x: number, y: number }
+
+function getDistance(p1: Point, p2: Point) {
+  return Math.abs(p1.x - p2.x) + Math.abs(p1.y - p2.y)
+}
+
 function part2(data: {x: number, y: number}[]) {
   const pairs = data
     .map(top => data
       .filter(bot => top.x >= bot.x && bot.y > top.y)
-      .map(bot => ({ top, bot, dist: Math.abs(top.x - bot.x) + Math.abs(bot.y - top.y) }))
+      .map(bot => ({ top, bot, distance: getDistance(top, bot) }))
     )
     .flat()
     .filter(i => i.top !== i.bot)
-    .toSorted((p1, p2) => p1.dist - p2.dist)
+    .toSorted((p1, p2) => p1.distance - p2.distance)
   
   let answer = 0
 
   for (let i = 0; i < pairs.length; i++) {
-    // if (i > 100 && i % 100000 === 0) console.log(i)
     for (let j = i + 1; j < pairs.length; j++) {
       const p1 = pairs[i]!;
       const p2 = pairs[j]!;
-      if (p1.dist < p2.dist) break
-      if (p1.top === p2.top || p1.top === p2.bot || p1.bot === p2.top || p1.bot === p2.bot) continue
-
-      const dist1 = Math.abs(p1.top.x - p2.top.x) + Math.abs(p1.top.y - p2.top.y)
-      if (p1.dist !== dist1) continue
-      
-      const dist2 = Math.abs(p1.bot.x - p2.bot.x) + Math.abs(p1.bot.y - p2.bot.y)
-      if (p1.dist !== dist2) continue
-
-      const diag1 = Math.abs(p1.top.x - p2.bot.x) + Math.abs(p1.top.y - p2.bot.y)
-      const diag2 = Math.abs(p1.bot.x - p2.top.x) + Math.abs(p1.bot.y - p2.top.y)
-      if (diag1 !== diag2) continue
-      
+      if (p1.distance < p2.distance) break
+      if (p1.distance !== getDistance(p1.top, p2.top)) continue
+      if (p1.distance !== getDistance(p1.bot, p2.bot)) continue
+      if (getDistance(p1.top, p2.bot) !== getDistance(p1.bot, p2.top)) continue // diagonals must match      
       answer++
     }
   }
