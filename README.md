@@ -23,7 +23,7 @@ Here's what I learned (or noticed) each day.
 
 1.  Basics matter!
 2.  Data structures matter!
-3.  TODO
+3.  Speed matters!
 4.  TODO
 5.  TODO
 6.  TODO
