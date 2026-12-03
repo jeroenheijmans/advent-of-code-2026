@@ -14,7 +14,7 @@ function parseInput(input: string) {
     .map(i => ({ x: i.x, y: i.y }))
 }
 
-function getRectangles(data: {x: number, y: number}[]) {
+function part1(data: {x: number, y: number}[]) {
   const pairs = data
     .map(top => data
       .filter(bot => bot.x === top.x && bot.y > top.y)
@@ -22,17 +22,15 @@ function getRectangles(data: {x: number, y: number}[]) {
     )
     .flat()
   
-  return pairs.map(pair1 => pairs.filter(pair2 => 
+  const rectangles = pairs.map(pair1 => pairs.filter(pair2 => 
       pair1.x < pair2.x
       && pair1.top.y === pair2.top.y
       && pair1.bot.y === pair2.bot.y
     ).map(pair2 => ({ pair1, pair2 }))
     .flat()
   ).flat()
-}
 
-function part1(data: {x: number, y: number}[]) {
-  return getRectangles(data).filter(r => r.pair1.top.x - r.pair2.bot.x === r.pair1.top.y - r.pair2.bot.y).length
+  return rectangles.filter(r => r.pair1.top.x - r.pair2.bot.x === r.pair1.top.y - r.pair2.bot.y).length
 }
 
 type Point = { x: number, y: number }
