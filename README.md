@@ -25,7 +25,7 @@ Here's what I learned (or noticed) each day.
 2.  Data structures matter!
 3.  Speed matters!
 4.  Regular expressions have limits.
-5.  TODO
+5.  Sometimes good enough is good enough.
 6.  TODO
 7.  TODO
 8.  TODO
